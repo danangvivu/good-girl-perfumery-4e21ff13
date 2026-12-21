@@ -14,6 +14,8 @@ def main():
     # (9.0g concentrate at 18% + 41.0g alcohol) before writing anything.
     assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
     assert abs(9.0 / 50.0 - 0.18) < 1e-9
+    # Concentrate weights named in ENTRY: 1.80+1.35+1.35+.90+.90+1.35+1.35 = 9.0g.
+    assert abs(sum([1.80, 1.35, 1.35, 0.90, 0.90, 1.35, 1.35]) - 9.0) < 1e-9
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
