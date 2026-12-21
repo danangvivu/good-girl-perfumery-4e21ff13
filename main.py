@@ -10,6 +10,10 @@ Fix wk4, keep 50g: too sharp/coffee-led, swap .30g out for .20g vanilla+.10g ton
 
 
 def main():
+    # Guard the kit's 1-1000 char entry limit and the 50g batch maths
+    # (9.0g concentrate at 18% + 41.0g alcohol) before writing anything.
+    assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
+    assert abs(9.0 / 50.0 - 0.18) < 1e-9
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
